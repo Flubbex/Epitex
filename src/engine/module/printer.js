@@ -1,6 +1,7 @@
 import Emitter from "../class/emitter"
 
 class Message extends Emitter {
+    id = crypto.randomUUID()
     constructor(props){
         super()
         for (const prop in props)

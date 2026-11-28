@@ -22,7 +22,14 @@ export function MessageRenderer({ message, onCommand }) {
     if (!message) return null
     if (typeof message === "string") return <>{message}</>
 
-    const [{
+    const [, force] = useState(0)
+    useEffect(() => {
+        const onUpdated = () => force((n) => n + 1)
+        message.on("updated", onUpdated)
+        return () => message.off("updated", onUpdated)
+    }, [message])
+    
+    const {
         type = "div",
         className,
         content,
@@ -32,15 +39,7 @@ export function MessageRenderer({ message, onCommand }) {
         _events,
         onClick = null,
         ...rest
-    },setMessage] = useState(message)
-
-    const updateMessage = (msg,prop,value)=> setMessage({...message, ...{[prop]:value} })
-
-    useEffect( () =>{
-        message.on("updated",updateMessage)
-        return () => message.off("updated",updateMessage)
-    }
-    ,[message])
+    } = message
 
     const Tag = componentMap[type] || "span"
 
@@ -105,11 +104,11 @@ const ScrollingView = ({ ui }) => {
             ref={scrollViewRef}
             onScroll={(ev) => onScroll(ev)}
         >
-            {output.map((msg, i) => (
+            {output.map((msg) => (
                     <MessageRenderer
                         message={msg}
                         onCommand={(cmd) => ui.handle(cmd, true)}
-                        key={i}
+                        key={msg.id}
                     />
             ))}
 
