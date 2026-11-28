@@ -123,7 +123,7 @@ export default class InteractionModule extends Emitter {
         if (!silent)
             this.emit(
                 "output",
-                { type: "span", className: "text-warning", content: input },
+                { type: "div", className: "text-warning", content: input },
                 true
             )
 

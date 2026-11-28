@@ -313,9 +313,12 @@ const apiConstructor = (engine) => {
      * Import a game pack
      */
     const importPack = (pack) => {
-        console.log(`%cImporting pack ${pack.info.name}`, "color:orange")
-        engine.content.loadPack(pack)
-        engine.start(pack.info.name)
+        console.log(`%cImporting pack ${pack.name}`, "color:orange")
+        const success = engine.storage.import(pack)
+        if (success)
+            engine.start(pack.id)
+        else
+            return {type:"div",className:"text-danger",content:"Something went wrong while importing this pack"}
     }
 
     /**
@@ -335,11 +338,12 @@ const apiConstructor = (engine) => {
     /**
      * Play a song
      */
-    const playMusic = (videoId, startSeconds = 0) => {
+    const playMusic = (videoId, startSeconds = 0, visible = true) => {
         return new Promise((resolve) => {
             engine.ui.set("music",{
                 videoId,
                 startSeconds,
+                visible,
                 callBack: resolve,
             })
         })
@@ -361,6 +365,7 @@ const apiConstructor = (engine) => {
         
         delete pack.battle 
         delete pack.player 
+        delete pack.new 
 
         if (download)
             createDownload(
@@ -446,8 +451,18 @@ const apiConstructor = (engine) => {
         game().action.command[command] = call 
         return game().action.command[command]
     }
+
+    /**
+     * Run the action selected in the UI
+     */
+
+    const act = (target) => {
+        console.log(1)
+        return engine.handle(`${engine.ui.action} ${target || ""}`)
+    }
     return {
         util,
+        act,
         createSnapshot,
         loadSnapshot,
         game,

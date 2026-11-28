@@ -1,5 +1,18 @@
 import Emitter from "../class/emitter"
 
+class Message extends Emitter {
+    constructor(props){
+        super()
+        for (const prop in props)
+            this[prop] = props[prop]
+    }
+
+    set(prop,value){
+        this[prop] = value
+        this.emit("updated",this,prop,value)
+    }
+
+}
 export default class PrinterModule extends Emitter {
     normalizeToMessages(value) {
         if (value == null) return []
@@ -8,7 +21,7 @@ export default class PrinterModule extends Emitter {
             // Preserve newlines as separate messages if desired, or keep as one
             // Uncomment the split if you want old string.split('\n') behavior
             // return value.split('\n').filter(Boolean).map(line => ({ type: 'span', content: line }))
-            return [{ type: "span", content: value }]
+            return [{ type: "div", content: value }]
         }
 
         if (Array.isArray(value)) {
@@ -21,24 +34,19 @@ export default class PrinterModule extends Emitter {
         }
 
         // Fallback for unexpected objects
-        return [{ type: "span", content: String(value) }]
+        return [{ type: "div", content: String(value) }]
     }
 
-    settable(msg){
-        msg.set = (prop,val) => {
-                this.emit("modified",msg,prop,val)
-            }
+    createMessage(msg){
         if (Array.isArray(msg.content))
-            msg.content.map((m) => this.settable(m) )
+            msg.content = msg.content.map((m) => this.createMessage(m) )
 
-        return msg
+        return new Message(msg)
     }
     print(content) {
         let messages = this.normalizeToMessages(content)
+                           .map( (m) => this.createMessage(m) )
         if (messages.length === 0) return null
-
-        //Magic
-        messages.map( (m) => this.settable(m) )
 
         this.emit("printed", messages)
 
@@ -46,7 +54,7 @@ export default class PrinterModule extends Emitter {
     }
 
     text(content, className) {
-        return { type: "span", content, className }
+        return { type: "div", content, className }
     }
 
     div(content, className) {
@@ -58,7 +66,7 @@ export default class PrinterModule extends Emitter {
     }
 
     bold(content) {
-        return { type: "span", content, className: "bold" }
+        return { type: "div", content, className: "bold" }
     }
 
     button(
@@ -107,12 +115,12 @@ export default class PrinterModule extends Emitter {
                 case "item":
                 case "key":
                 case "container":
-                    itemList.push(this.button(obj.name, `look ${obj.name}`))
+                    itemList.push(this.button(obj.name, `act ${obj.name}`))
                     break
                 case "being":
                 case "npc":
                 case "mobile":
-                    beingList.push(this.button(obj.name, `look ${obj.name}`))
+                    beingList.push(this.button(obj.name, `act ${obj.name}`))
                     break
                 case "exit":
                     const lockedName = obj.locked

@@ -1,6 +1,6 @@
 import { useEffect, useState, useRef } from "react"
 
-const Player = ({ videoId, startSeconds = 0, callBack }) => {
+const Player = ({ videoId, startSeconds = 0, visible, callBack }) => {
     const containerRef = useRef(null)
     const playerRef = useRef(null)
 
@@ -32,7 +32,7 @@ const Player = ({ videoId, startSeconds = 0, callBack }) => {
         }
     }, [videoId, startSeconds, callBack])
 
-    return <div ref={containerRef} />
+    return <div className={"w-100 h-100 "+(visible ? "d-block" : "d-none")} ref={containerRef} />
 }
 const MusicPlayer = ({ ui }) => {
     const [music, setMusic] = useState(ui.music)
@@ -48,18 +48,15 @@ const MusicPlayer = ({ ui }) => {
     }, [ui])
 
     return (
-        <div className="container p-0 bg-dark" style={{ height: "75vh" }}>
-            <div className="row h-100">
-                <div className="col h-100">
-                    {music.videoId && (
-                        <Player
-                            videoId={music.videoId}
-                            startSeconds={music.startSeconds}
-                            callBack={music.callBack}
-                        />
-                    )}
-                </div>
-            </div>
+        <div className="position-fixed" style={{"width":"100vw",height:"80vh",opacity:"25%"}}>
+            {music.videoId && (
+                <Player
+                    videoId={music.videoId}
+                    startSeconds={music.startSeconds}
+                    callBack={music.callBack}
+                    visible={music.visible}
+                />
+            )}
         </div>
     )
 }

@@ -7,9 +7,12 @@ import PrinterModule from "./printer.js"
  */
 class UIModule extends Emitter {
     notepad = localStorage.getItem("notepad") ?? ""
+    notepadType = "plaintext"
     output = []
     input = ""
-    music = { videoId: null, callBack: null, startSeconds: 0 }
+    music = { videoId: null, callBack: null, startSeconds: 0, visible:true }
+
+    action = "look"
 
     printer = new PrinterModule()
 
@@ -23,12 +26,6 @@ class UIModule extends Emitter {
         this.printer.on("printed", (messageList) =>
             this.add("output", messageList)
         )
-
-        this.printer.on("modified",(message,prop,value) => {
-            message[prop] = value 
-            this.output = [...this.output]
-            this.emit("updated_output",this.output)
-        })
     }
 
     set(property, value) {

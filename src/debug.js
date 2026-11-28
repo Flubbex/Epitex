@@ -1,6 +1,6 @@
 const spacer = (name, len = 20) => " ".repeat(len - name.length)
 
-const colors = ["turquoise","cyan","green","yellow","pink","salmon","lightblue","violet","purple","snow","orange"]
+const colors = ["pink","cyan","green","yellow","turquoise","salmon","lightblue","violet","purple","snow","orange"]
 
 const associated = {}
 

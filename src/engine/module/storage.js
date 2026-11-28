@@ -43,9 +43,30 @@ export default class StorageService {
         console.log(this.game[slot])
     }
 
+    validate(packData){
+        const requiredKeys = ["name","description","content"]
+        let success = true
+        requiredKeys.map((key) => {
+            if (key in packData === false){
+                console.warn(`Validator: Missing key "${key}"`)
+                success = false
+            }
+        })
+        return success
+    }
+
     import(saveData,skipSave=false){
-        window.dbg("Storage",`Importing ${saveData.type} "${saveData.id}"`)
-        const type = saveData.type 
+        const valid = this.validate(saveData)
+        if (!valid) {
+            console.log(saveData)
+            console.warn(`Tried importing invalid game file "${saveData.name || "unknown"}" `)
+            return false
+        }
+
+        if (!saveData.id)
+            saveData.id = crypto.randomUUID()
+
+        window.dbg("StorageService",`Importing ${saveData.type} "${saveData.name}"`)
 
         if (!this.stored[saveData.type])
             this.stored[saveData.type] = {[saveData.id]:saveData}
@@ -56,13 +77,11 @@ export default class StorageService {
 
         if (!skipSave)
             this.save(saveData,true)
+
+        return true
     }
 
     load(slot,save=false) {
-        window.dbg(
-            "StorageService",
-            `Attempting to load data from "${slot}" `
-        )
         const storedDataString = window.localStorage.getItem(slot)
 
         if (!storedDataString) {
@@ -81,11 +100,15 @@ export default class StorageService {
             //window.localStorage.removeItem(slot)
             return null
         } finally {
-            window.dbg("StorageService", "Data loaded succesfully")
+            window.dbg("StorageService", `Loaded  ${slot}`)
         }
 
         if (save) this.import(saveData,true)
-
+        else
+              window.dbg(
+            "StorageService",
+            `Loaded data for "${save.name}" `
+        )
         return saveData
     }
 

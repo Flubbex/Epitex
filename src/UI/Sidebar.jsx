@@ -1,9 +1,7 @@
 const sidebarSet = [
     { route: "main", label: "Main" },
     { route: "editor", label: "Editor" },
-    { route: "notepad", label: "Notepad" },
-    { route: "settings", label: "Settings" },
-    { route: "music", label: "Music" },
+    { route: "settings", label: "Settings" }
 ]
 
 export const Sidebar = ({ route, setRoute }) => (

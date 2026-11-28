@@ -6,6 +6,7 @@ import Room from "./model/room.js"
 
 import ScriptModule from "./script.js"
 import InteractionModule from "./interaction.js"
+import EditorModule from "./editor.js"
 
 import Factory from "./factory.js"
 
@@ -35,9 +36,11 @@ class Game extends Emitter {
 
     storedState = null
 
+    editor = null 
+
     constructor(API, saveData) {
         super()
-        window.dbg("Game", "Constructing")
+        window.dbg("Game", `Constructing game "${saveData.name}"`)
 
         this.storedState = saveData
 
@@ -73,6 +76,11 @@ class Game extends Emitter {
 
         if (this.new)
             this.player.room = this.startRoom
+
+        
+        this.editor = new EditorModule(this)
+        
+        window.game = this
     }
 
     start() {
@@ -95,14 +103,18 @@ class Game extends Emitter {
         //window.dbg("StoreModule",`Registering ${object.name}`)
         this.byId[object.id] = object
 
-        if (object.type === "room") this.room.push(object)
-
+        if (object.type === "room") {
+            this.room = this.room.filter((e) => e.id !== object.id)
+            this.room.push(object)
+        }
         if (object.script) this.script.runObjectScript(object)
 
         //Bubble any event from objects upward
         object.on("*", (event, target, ...args) =>
             this.emit(event, target, ...args)
         )
+
+        this.emit("registered",object)
     }
 
     create(objectState) {

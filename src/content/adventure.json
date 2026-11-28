@@ -1,11 +1,11 @@
 {
-    "info": {
-        "type": "game",
-        "name": "Example Adventure",
-        "description": "Example adventure",
-        "startRoom": "HJWH3N",
-        "script": "const smokePipe = ()=>{API.print('Makar sucks on his pipe and exhales two jets of smoke from his nostrils')};return {smokePipe}"
-    },
+
+    "type": "game",
+    "name": "Example Adventure",
+    "description": "Example adventure",
+    "startRoom": "HJWH3N",
+    "script": "const smokePipe = ()=>{API.print('Makar sucks on his pipe and exhales two jets of smoke from his nostrils')};return {smokePipe}",
+
     "content":{
     "room": [
         {
@@ -1232,8 +1232,6 @@
             ],
             "area": 1
         }
-    ],
-    "command": {},
-    "zone": []
+    ]
     }
 }

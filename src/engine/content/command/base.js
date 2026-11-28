@@ -172,7 +172,7 @@ const commandConstructor = (API) => {
             lines.push(row)
         }
 
-        const output = lines.map((content) => ({ type: "span", content }))
+        const output = lines.map((content) => ({ type: "div", content }))
         return output
     }
     map.short = "Show a simple map of the current area"
@@ -182,9 +182,12 @@ const commandConstructor = (API) => {
     }
     quit.short = "Quit the current game"
 
-    const playmusic = (videoId, startSeconds = 0) => {
+    const playmusic = (videoId, startSeconds = 0,_visible = "true") => {
         if (!videoId) return "Play what?"
-        API.playMusic(videoId, startSeconds, () => {
+        
+        const visible = _visible !== "false"
+
+        API.playMusic(videoId, startSeconds, visible, () => {
             API.print("Playing!")
         })
         return "Loading music.."
@@ -228,6 +231,13 @@ const commandConstructor = (API) => {
     }
     help.short = "List all commands available"
 
+
+    const act = (target) => {
+        API.act(target)
+    }
+
+    act.short = "Use the currently selected action on a target"
+
     return {
         clear,
         echo,
@@ -237,7 +247,8 @@ const commandConstructor = (API) => {
         quit,
         playmusic,
         use,
-        help
+        help,
+        act
     }
 }
 

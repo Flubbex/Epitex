@@ -78,7 +78,7 @@ class Engine extends Emitter {
 
         this.game.start()
 
-        this.API.handle("look", true)
+        this.game.handle("look", true)
 
         if (this.tickerId) {
             window.dbg("Engine", "Clearing existing ticker")
@@ -109,6 +109,24 @@ class Engine extends Emitter {
         this.combat.attemptResume(this.game.battle)
 
         this.tickerId = window.setInterval(() => this.tick(), 5000)
+
+        this.game.editor.on("reload_script",(script)=>{
+            this.game.script.source = script
+            this.save()
+            this.start(this.game.id)
+        })
+
+        this.game.editor.on("reload_object_script",(obj)=>{
+            this.game.script.runObjectScript(obj)
+        })
+
+        this.game.editor.on("reload_object",(targetObj,changed)=>{
+            for (const field in changed){
+                targetObj[field] = changed[field]
+            }
+        })
+        
+        this.emit("started",this.game)
     }
 
 
@@ -153,7 +171,6 @@ class Engine extends Emitter {
         if (id)
             newGame.id = id
 
-        console.log(newGame)
         return newGame
     }
 
@@ -182,9 +199,9 @@ class Engine extends Emitter {
     }
 
     printScriptError(err){
-        this.ui.print({type:"span",className:"bold",content:"Script error:"})
-        this.ui.print({type:"span",className:"bold text-danger",content:err.stack})
-        this.ui.print({type:"span",content:this.game.script.source})
+        this.ui.print({type:"div",className:"bold",content:"Script error:"})
+        this.ui.print({type:"div",className:"bold text-danger",content:err.stack})
+        this.ui.print({type:"div",content:this.game.script.source})
     }
     printError(err) {
         this.ui.printError(err)

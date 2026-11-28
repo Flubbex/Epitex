@@ -23,7 +23,7 @@ const epiTextLogo = `
 `
 
 const subText = {
-    type: "span",
+    type: "div",
     content: [
         { type: "span", content: "    v0.9              Made by Flubber     " },
         banana,
@@ -67,7 +67,7 @@ const engineContentConstructor = (API) => {
                 const randomColor = 
                 this.on("object_presented",async ([msg])=>{
                     for (let i=0;i<10;i++) {
-                        await util.delay(i*5)
+                        await util.delay(10)
                         msg.content.slice(0,-1).map((span)=>{
                             const color = \`rgb(\${r(64, 192)},\${r(64, 192)},\${r(64, 192)})\`
                             span.set("style",{color})
@@ -116,7 +116,7 @@ const engineContentConstructor = (API) => {
         startRoom: "LoaderMenu",
         script: `
         const printMenu = () => {
-            print({type:"span",className:"bold",content:'Available adventures:'})
+            print({type:"div",className:"bold",content:'Available adventures:'})
             const allGames = getAvailableGames()
             allGames.map((pack) => 
                 print(
@@ -124,11 +124,11 @@ const engineContentConstructor = (API) => {
                 )
             )
             print("\\n")
-            print( {type:"span",className:"bold",content:"Or if you're feeling a little more adventurous.."})
+            print( {type:"div",className:"bold",content:"Or if you're feeling a little more adventurous.."})
             print({type:"button",className:"btn",content:"Create a new game",onClick:()=>engine.new()})
             print({type:"button",className:"btn",content:"Load a game from a file",command:"gimp"})
             print("\\n")
-            print( {type:"span",className:"bold",content:"Developer tools:"})
+            print( {type:"div",className:"bold",content:"Developer tools:"})
             print({type:"button",className:"btn",content:"Reset engine",command:"reset"})
         }
 

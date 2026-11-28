@@ -22,15 +22,26 @@ export function MessageRenderer({ message, onCommand }) {
     if (!message) return null
     if (typeof message === "string") return <>{message}</>
 
-    const {
-        type = "span",
+    const [{
+        type = "div",
         className,
         content,
         command,
         style,
         set,
+        _events,
+        onClick = null,
         ...rest
-    } = message
+    },setMessage] = useState(message)
+
+    const updateMessage = (msg,prop,value)=> setMessage({...message, ...{[prop]:value} })
+
+    useEffect( () =>{
+        message.on("updated",updateMessage)
+        return () => message.off("updated",updateMessage)
+    }
+    ,[message])
+
     const Tag = componentMap[type] || "span"
 
     const children = Array.isArray(content)
@@ -40,10 +51,10 @@ export function MessageRenderer({ message, onCommand }) {
         : content
 
     const props = {
-        className,
+        className:"message animate__animated animate__fadeIn "+(className?className:""),
         style,
         ...rest,
-        onClick: command ? () => onCommand(command) : message.onClick,
+        onClick: command ? () => onCommand(command) : onClick,
     }
 
     // Self-closing tags
@@ -59,7 +70,9 @@ const ScrollingView = ({ ui }) => {
     const scrollEndRef = useRef(null)
     const scrollViewRef = useRef(null)
 
-    const handleOutput = (v) => setOutput(v)
+    const handleOutput = (v) => {
+        setOutput(v)
+    }
 
     useEffect(() => {
         ui.on("updated_output", handleOutput)
@@ -93,15 +106,11 @@ const ScrollingView = ({ ui }) => {
             onScroll={(ev) => onScroll(ev)}
         >
             {output.map((msg, i) => (
-                <div
-                    key={i}
-                    className="message animate__animated animate__fadeIn"
-                >
                     <MessageRenderer
                         message={msg}
                         onCommand={(cmd) => ui.handle(cmd, true)}
+                        key={i}
                     />
-                </div>
             ))}
 
             <div

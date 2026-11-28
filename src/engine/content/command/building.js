@@ -205,7 +205,9 @@ const commandConstructor = (API) => {
         const text = await file.text()
         const data = JSON.parse(text)
 
-        API.importPack(data)
+        const errorMessage = API.importPack(data)
+        if (errorMessage)
+            API.print(errorMessage)
     }
     gimp.short = "Import a game pack from a file"
 

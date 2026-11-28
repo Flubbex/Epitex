@@ -1,6 +1,8 @@
 //import { useEffect, useState } from "react"
 import ScrollingView from "./ScrollingView"
 import InputBox from "./InputBox"
+import MusicPlayer from "./MusicPlayer"
+import ActionPad from "./ActionPad"
 
 /*
 const ControlPanel = ({ game }) => {
@@ -42,12 +44,16 @@ const ControlPanel = ({ game }) => {
 
 const MainPage = ({ ui }) => (
     <div className="container-fluid p-0">
+        <MusicPlayer ui={ui}/>
         <div className="row">
             <ScrollingView ui={ui} />
         </div>
         <div className="row">
             <div className="col p-0">
                 <InputBox ui={ui} />
+            </div>
+            <div className="col p-0">
+              <ActionPad ui={ui}/>
             </div>
         </div>
     </div>
