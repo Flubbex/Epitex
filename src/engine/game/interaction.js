@@ -121,11 +121,7 @@ export default class InteractionModule extends Emitter {
         const clean = name.toString().toLowerCase()
 
         if (!silent)
-            this.emit(
-                "output",
-                { type: "div", className: "text-warning", content: input },
-                true
-            )
+            this.emit("output",{ type: "div", className: "text-warning", content: input })
 
         if (this.API.game()) {
             const wareResult = this.ware
@@ -138,7 +134,6 @@ export default class InteractionModule extends Emitter {
         const output = this.runHandle(clean, arg)
 
         this.emit("output", output)
-
         return output
     }
 
@@ -146,7 +141,6 @@ export default class InteractionModule extends Emitter {
         const splitInput = input.split(";")
         if (this.request) {
             const result = this.request(splitInput)
-            this.emit("output", result)
         } else return splitInput.map((p) => this.doHandle(p, silent))
     }
 }

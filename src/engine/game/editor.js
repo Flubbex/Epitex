@@ -22,6 +22,9 @@ export default class EditorModule extends Emitter {
         this.objList = Object.keys(game.byId)
                              .map((key) => game.byId[key])
                             .sort((a,b) => a.name.localeCompare(b.name) )
+
+        this.subList["game"] = [game.save()]
+
         this.subList["scripted"] = 
             [ {name:"Game",script:game.script.source,id:"!GAME"} ].concat(
             this.objList.filter((e) => e.script )
@@ -29,7 +32,7 @@ export default class EditorModule extends Emitter {
         this.subList["room"] = this.objList.filter((e) => e.type === "room")
         this.subList["npc"] = this.objList.filter((e) => e.type === "npc")
         this.subList["item"] = this.objList.filter((e) => e.type === "item")
-        
+        this.subList["menu"] = this.objList.filter((e) => e.type === "menu")
     
         if (this.targetObject === null)
             this.setTargetScript( this.subList["scripted"][0] )

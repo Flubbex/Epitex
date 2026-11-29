@@ -58,12 +58,21 @@ class Game extends Emitter {
         this.script.on("errored", (msg) => this.emit("errored",msg))
 
         //Needs to run after scriptmodule in case objects are scripted
-        saveData.content.room.map((room) => this.create(room)) 
+        const contentKeyList = ["room","menu"]
+
+        contentKeyList.map((contentKey)=>{
+            console.log(contentKey,saveData.content[contentKey])
+            saveData.content[contentKey]?.map((obj) => this.create(obj)) 
+        })
+        
 
         this.action = new InteractionModule(API)
         this.action.load(saveData.content.command)
-         this.action.on("output", (...arg) =>
-            this.emit("actionOutput", this, ...arg)
+
+        //For handling player action printing
+         this.action.on("output", (...arg) => {
+            this.emit("output", ...arg)
+         }
         )
 
 
@@ -77,13 +86,25 @@ class Game extends Emitter {
         if (this.new)
             this.player.room = this.startRoom
 
-        
+        //Listen to any echoes in the current room
+        const channelEcho = (_room, ...args) => this.emit("output",...args)
+
+        //Note: Store gets reset on load, this does not stack
+        this.get(this.player.room).on("echo", channelEcho)
+
+        //Listen to any echoes in any further room explored
+        this.player.on("moved", (_player, next, prev) => {
+            this.get(prev.id).off("echo", channelEcho)
+            this.get(next.id).on("echo", channelEcho)
+        })
+
         this.editor = new EditorModule(this)
         
         window.game = this
     }
 
     start() {
+        
         this.script.start()
     }
 
@@ -159,6 +180,14 @@ class Game extends Emitter {
     }
 
     save() {
+        const content = {}
+
+        for (const id in this.byId){
+            const obj = this.byId[id]
+            content[obj.type] = content[obj.type] ? content[obj.type].concat(obj) : [obj]
+        }
+
+        content["room"] = content.room.filter((e) => e.id !== "NULL")
         const out = {
             id:this.id,
             type:"game",
@@ -167,9 +196,7 @@ class Game extends Emitter {
             startRoom:this.startRoom,
             script:this.script.source,
             player: this.player,
-            content:{
-                room: this.room.filter((e) => e.id !== "NULL"),
-            },
+            content,
             battle: {
                 target: this.battle.target ? this.battle.target.id : null,
             },

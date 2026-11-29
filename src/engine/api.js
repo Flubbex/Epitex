@@ -350,6 +350,13 @@ const apiConstructor = (engine) => {
     }
 
     /**
+     * Stop playing music
+     */
+    const stopMusic = () => {
+        return engine.ui.set("music",{ videoId: null, callBack: null, startSeconds: 0, visible:true })
+    }
+
+    /**
      * Run a script
      */
 
@@ -457,7 +464,6 @@ const apiConstructor = (engine) => {
      */
 
     const act = (target) => {
-        console.log(1)
         return engine.handle(`${engine.ui.action} ${target || ""}`)
     }
     return {
@@ -497,6 +503,7 @@ const apiConstructor = (engine) => {
         createPack,
         quit,
         playMusic,
+        stopMusic,
         exportPack,
         runObjectScript,
         connect,

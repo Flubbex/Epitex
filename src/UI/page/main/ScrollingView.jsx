@@ -50,7 +50,7 @@ export function MessageRenderer({ message, onCommand }) {
         : content
 
     const props = {
-        className:"message animate__animated animate__fadeIn "+(className?className:""),
+        className:"message "+(className?className:""),
         style,
         ...rest,
         onClick: command ? () => onCommand(command) : onClick,

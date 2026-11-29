@@ -95,8 +95,10 @@ body {
     white-space: pre-wrap;
     line-break: strict;
     font-family: Jet Mono;
-    --animate-duration: 0.5s;
     font-size: clamp(10px, 1.4vw, 24px);
+    overflow-wrap: break-word;
+    transition: all 0.05s;
+    animation: fadeIn 0.2s ease-in 1;
 }
 
 .h1 {

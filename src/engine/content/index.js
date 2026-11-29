@@ -52,19 +52,12 @@ const engineContentConstructor = (API) => {
 
     const room = [
         {
-            id: "NULLED",
-            type: "room",
-            name: "Null Room",
-            description: "You find yourself in a place beyond space and time.",
-        },
-        {
             id: "LoaderMenu",
             type: "menu",
             name: "Load Screen",
             description,
             script:`
                 const r = (min, max) => Math.random() * (max-min) + min
-                const randomColor = 
                 this.on("object_presented",async ([msg])=>{
                     for (let i=0;i<10;i++) {
                         await util.delay(10)

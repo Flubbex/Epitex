@@ -188,7 +188,7 @@ const commandConstructor = (API) => {
     patch.short = "Patch rooms into the world from JSON"
 
     const gexp = (filename) => {
-        API.exportPack(filename)
+        API.exportPack(filename ? filename : API.game().name)
         return "Exported game"
     }
     gexp.short = "Export the current game pack to a file"

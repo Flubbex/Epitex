@@ -44,7 +44,7 @@ class Engine extends Emitter {
         this.start()
     }
 
-    start(id = "BASE",state=null) {
+    start(id = "BASE") {
         window.dbg("Engine",`starting ${id}`)
         this.ui.clear()
 
@@ -65,9 +65,8 @@ class Engine extends Emitter {
         if (id !== "BASE")
             this.storage.save(this.game.save(),true)
 
-        this.game.on("actionOutput", (_target, message) =>
-            this.print(message, false)
-        )
+        //For handling player input printing
+        this.game.on("output", (...message) => this.print(message))
 
         this.game.on("errored",(msg) => this.printScriptError(msg) )
 
@@ -85,17 +84,6 @@ class Engine extends Emitter {
             window.clearInterval(this.tickerId)
         }
 
-        //Listen to any echoes in the current room
-        const channelEcho = (_room, ...args) => this.echo(...args)
-
-        //Note: Store gets reset on load, this does not stack
-        this.game.get(this.game.player.room).on("echo", channelEcho)
-
-        //Listen to any echoes in any further room explored
-        this.game.player.on("moved", (_player, next, prev) => {
-            this.game.get(prev.id).off("echo", channelEcho)
-            this.game.get(next.id).on("echo", channelEcho)
-        })
 
         this.storage.removeSaveListener()
 
@@ -118,12 +106,22 @@ class Engine extends Emitter {
 
         this.game.editor.on("reload_object_script",(obj)=>{
             this.game.script.runObjectScript(obj)
+            this.save()
         })
 
         this.game.editor.on("reload_object",(targetObj,changed)=>{
-            for (const field in changed){
-                targetObj[field] = changed[field]
+            if (targetObj.id === this.game.id) {
+                const allowedProps = ["name","description","startRoom","version"]
+                allowedProps.map((prop) => {
+                    this.game[prop] = changed[prop]
+                })
             }
+            else
+                for (const field in changed){
+                    targetObj[field] = changed[field]
+                }
+            this.game.editor.update(this.game)
+            this.save()
         })
         
         this.emit("started",this.game)

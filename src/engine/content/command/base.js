@@ -194,6 +194,11 @@ const commandConstructor = (API) => {
     }
     playmusic.short = "Play a YouTube video by ID"
 
+    const stopmusic = () => {
+        API.stopMusic()
+        return "Stopped music"
+    }
+    stopmusic.short = "Stop playing any music, period"
     const use = (targetName) => {
         if (!targetName) return "Use what?"
         const curRoom = API.room()
@@ -246,9 +251,10 @@ const commandConstructor = (API) => {
         map,
         quit,
         playmusic,
+        stopmusic,
         use,
         help,
-        act
+        act,
     }
 }
 

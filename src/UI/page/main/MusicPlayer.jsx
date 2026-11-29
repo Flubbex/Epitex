@@ -4,9 +4,10 @@ const Player = ({ videoId, startSeconds = 0, visible, callBack }) => {
     const containerRef = useRef(null)
     const playerRef = useRef(null)
 
+    
     useEffect(() => {
         if (!window.YT || !window.YT.Player) return
-
+        if (!videoId) return 
         playerRef.current = new YT.Player(containerRef.current, {
             videoId,
             playerVars: {
@@ -49,14 +50,13 @@ const MusicPlayer = ({ ui }) => {
 
     return (
         <div className="position-fixed" style={{"width":"100vw",height:"80vh",opacity:"25%"}}>
-            {music.videoId && (
-                <Player
-                    videoId={music.videoId}
-                    startSeconds={music.startSeconds}
-                    callBack={music.callBack}
-                    visible={music.visible}
-                />
-            )}
+            <Player
+                videoId={music.videoId}
+                startSeconds={music.startSeconds}
+                callBack={music.callBack}
+                visible={music.visible}
+            />
+            
         </div>
     )
 }

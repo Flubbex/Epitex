@@ -46,3 +46,8 @@ The world loader takes that reference and places said enemy in the spawner when 
 ## Engine flow
 
 - Engine construction
+
+## 29/11
+
+- Combat can drop to game level (only requires player and target)
+- 
