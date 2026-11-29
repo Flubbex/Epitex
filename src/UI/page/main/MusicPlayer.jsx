@@ -49,7 +49,7 @@ const MusicPlayer = ({ ui }) => {
     }, [ui])
 
     return (
-        <div className="position-fixed" style={{"width":"100vw",height:"80vh",opacity:"25%"}}>
+        <div className="position-fixed" style={{"width":"100vw",height:"80vh",opacity:"25%", zIndex:"-1"}}>
             <Player
                 videoId={music.videoId}
                 startSeconds={music.startSeconds}

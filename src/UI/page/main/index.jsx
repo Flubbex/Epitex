@@ -48,13 +48,10 @@ const MainPage = ({ ui }) => (
         <div className="row">
             <ScrollingView ui={ui} />
         </div>
-        <div className="row">
-            <div className="col p-0">
-                <InputBox ui={ui} />
-            </div>
-            <div className="col p-0">
+        <div className="d-flex" style={{height:"15vh"}}>
+              <InputBox ui={ui} />
               <ActionPad ui={ui}/>
-            </div>
+
         </div>
     </div>
 )

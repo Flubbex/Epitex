@@ -16,7 +16,6 @@ import util from "../util"
  * Main engine
  */
 class Engine extends Emitter {
-    tickerId = null
 
     util = null
 
@@ -47,6 +46,9 @@ class Engine extends Emitter {
     start(id = "BASE") {
         window.dbg("Engine",`starting ${id}`)
         this.ui.clear()
+
+        if (this.game)
+            this.game.stop()
 
         const defaultGameState = this.storage.get(id)
 
@@ -79,24 +81,17 @@ class Engine extends Emitter {
 
         this.game.handle("look", true)
 
-        if (this.tickerId) {
-            window.dbg("Engine", "Clearing existing ticker")
-            window.clearInterval(this.tickerId)
-        }
-
-
         this.storage.removeSaveListener()
 
         if (id !== "BASE") {
             this.storage.createSaveListener(this.game)
+            this.save()
         }
 
         //Cancel any fight when the player dies
         this.API.player().on("died", () => this.combat.endFight())
 
         this.combat.attemptResume(this.game.battle)
-
-        this.tickerId = window.setInterval(() => this.tick(), 5000)
 
         this.game.editor.on("reload_script",(script)=>{
             this.game.script.source = script
@@ -186,10 +181,6 @@ class Engine extends Emitter {
         return this.ui.print(raw, isInput)
     }
 
-    clear() {
-        this.store.ui.clear()
-    }
-
     reset() {
         this.storage.disableSaving = true
         localStorage.clear()
@@ -216,14 +207,6 @@ class Engine extends Emitter {
         return false
     }
 
-    tick() {
-        try {
-            this.game.room.map((room) => room.tick(this.API))
-            this.game.player.tick(this.API)
-        } catch (error) {
-            this.printError(error)
-        }
-    }
 }
 
 export default Engine

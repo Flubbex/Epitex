@@ -43,13 +43,13 @@ const GameEditor = ({ engine }) => {
     },[engine])
     
     return (
-        <div className="container-fluid">
-            <div className="row">
-                <div className="col-3 m-0 p-0 bg-dark">
-                    <div style={{maxHeight:"75vh",overflowX:"none",overflowY:"scroll"}}>
+        <div className="container-fluid p-0" style={{height:"95vh"}}>
+            <div className="row h-100 ">
+                <div className="col-3 bg-secondary">
+                    <div style={{height:"100%",overflowX:"none",overflowY:"scroll"}}>
                         {
                             Object.keys(gameEditor.subList).map((key)=>(
-                                <div key={key}>
+                                <div className="p-2" key={key}>
                                     <p className="bold">{key}</p>
 
                                     { 
@@ -67,12 +67,12 @@ const GameEditor = ({ engine }) => {
                 </div>
                 <div className="col-9">
                     <Editor theme="vs-dark"
-                             height="75vh"
+                             height="89vh"
                             language={gameEditor.targetLanguage} 
                             value= {content} 
                             onChange={(e) => gameEditor.setContent(e) } />
-                    <div>
-                        <button className="btn btn-lg w-100" onClick={()=>gameEditor.saveChanges()}>Save</button>
+                    <div style={{height:"5vh"}}>
+                        <button className="btn-solid theme-primary w-100" style={{height:"100%"}} onClick={()=>gameEditor.saveChanges()}>Save</button>
                     </div>
                 </div>
                 

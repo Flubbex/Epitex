@@ -32,21 +32,6 @@ Important distinction from now on: Actions vs commands
 
 - Add a custom class for entity tags (something that lets me check a "has" function instead of indexOf == -1 everywhere)
 
-#### A virtual ref model type for use in content that works as follows:
-
-{type:"ref","target":"SOMEID",refType:"enemy"}
-The engine recognizes this as a reference and plucks the required item from content
-The current pitfall I'm realizing is that the refered item might not be in content yet
-Perhaps load everything first, THEN resolve any references
-The usecase is as follows:
-Say we have a list of enemies (Which we do) and a spawner
-Instead of directly inserting the enemy into the spawner, we give it a ref to an enemy
-The world loader takes that reference and places said enemy in the spawner when running
-
-## Engine flow
-
-- Engine construction
-
 ## 29/11
 
 - Combat can drop to game level (only requires player and target)

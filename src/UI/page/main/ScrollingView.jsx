@@ -99,7 +99,7 @@ const ScrollingView = ({ ui }) => {
 
     return (
         <div
-            className={"col " + (locked ? "locked" : "unlocked")}
+            className={"col pt-2 px-6 " + (locked ? "locked" : "unlocked")}
             id="scrollview"
             ref={scrollViewRef}
             onScroll={(ev) => onScroll(ev)}

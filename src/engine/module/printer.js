@@ -73,7 +73,7 @@ export default class PrinterModule extends Emitter {
     button(
         content,
         command,
-        className = "btn"
+        className = "btn-solid m-1"
     ) {
         return { type: "button", content, command, className }
     }

@@ -16,9 +16,8 @@ class Game extends Emitter {
     description = "A game with no description"
     version = 0
     startRoom = "NULL"
-    room = [
-        new Room( {id:"NULL",type:"room",name:"NULL Room",description:"NULL Room"} )
-    ]
+
+    API = null 
 
     player = null
     battle = null
@@ -31,16 +30,20 @@ class Game extends Emitter {
     new = true
 
     byId = {
-            NULL:this.room[0]
+            NULL:new Room( {id:"NULL",type:"room",name:"NULL Room",description:"NULL Room"} )
     }
 
     storedState = null
 
     editor = null 
 
+    tickerId = null 
+
     constructor(API, saveData) {
         super()
         window.dbg("Game", `Constructing game "${saveData.name}"`)
+
+        this.API = API
 
         this.storedState = saveData
 
@@ -61,7 +64,6 @@ class Game extends Emitter {
         const contentKeyList = ["room","menu"]
 
         contentKeyList.map((contentKey)=>{
-            console.log(contentKey,saveData.content[contentKey])
             saveData.content[contentKey]?.map((obj) => this.create(obj)) 
         })
         
@@ -104,16 +106,31 @@ class Game extends Emitter {
     }
 
     start() {
-        
+        this.tickerId = window.setInterval(()=>this.tick(),5000)
         this.script.start()
     }
 
+    tick(){
+        this.getAll("room").map((room) => room.tick(this.API))
+        this.player.tick(this.API)
+    }
+
+    stop(){
+        window.clearInterval(this.tickerId)
+    }
+    
     get(id) {
         const foundObject = this.byId[id]
         if (!foundObject) {
             throw new Error(`Tried getting an invalid object with id #${id}`)
         }
         return foundObject
+    }
+
+    getAll(type){
+        return Object.keys(this.byId)
+                     .filter((id) => this.byId[id].type === type)
+                     .map((id) => this.byId[id])
     }
 
     handle(input, silent = false) {
@@ -124,10 +141,6 @@ class Game extends Emitter {
         //window.dbg("StoreModule",`Registering ${object.name}`)
         this.byId[object.id] = object
 
-        if (object.type === "room") {
-            this.room = this.room.filter((e) => e.id !== object.id)
-            this.room.push(object)
-        }
         if (object.script) this.script.runObjectScript(object)
 
         //Bubble any event from objects upward

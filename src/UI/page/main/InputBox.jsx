@@ -37,7 +37,7 @@ const InputBox = ({ ui }) => {
         <>
             <textarea
                 type="text"
-                className="form-control"
+                className="form-control h-100 w-50"
                 id="inputarea"
                 placeholder="Enter commands here"
                 value={input}
