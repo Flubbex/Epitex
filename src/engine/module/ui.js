@@ -52,7 +52,7 @@ class UIModule extends Emitter {
             content: [
                 {
                     type: "div",
-                    className: "text-danger h4",
+                    className: "fg-danger h4",
                     content: "Something went wrong",
                 },
             ].concat(
@@ -60,7 +60,7 @@ class UIModule extends Emitter {
                     .split("\n")
                     .map((line) => ({
                         type: "div",
-                        className: "text-danger",
+                        className: "fg-danger",
                         content: line,
                     }))
             ),

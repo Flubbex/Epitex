@@ -52,7 +52,7 @@ body {
     height: 80vh;
 }
 
-@media screen and (max-width: 768px) {
+@media screen and (max-width: 1024px) {
     #scrollview {
         height: 85vh;
     }
@@ -87,14 +87,14 @@ body {
 }
 
 .message {
-    line-height: 1.3em;
+    line-height: 1.2em;
     white-space: pre-wrap;
     line-break: strict;
     font-family: Jet Mono;
     font-size: clamp(10px, 1.4vw, 24px);
     overflow-wrap: break-word;
     transition: all 0.05s;
-    animation: fadeIn 0.2s ease-in 1;
+    animation: fadeIn 0.4s ease-in 1;
 }
 
 .h1 {

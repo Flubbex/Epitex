@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react"
 
 const Action = ({label,action,active=false}) => (
-    <button className={"btn w-100 border text-light "+(active?"bg-primary":"bg-dark")} onClick={action}>{label}</button>
+    <button className={"btn w-100 border fg-light "+(active?"bg-primary":"bg-dark")} onClick={action}>{label}</button>
 )
 const ActionPad = ({ui}) => {
     const [action,setAction] = useState(ui.action)

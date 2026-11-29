@@ -4,7 +4,8 @@ import Editor from '@monaco-editor/react'
 
 const GameEditor = ({ engine }) => {
     const [gameEditor,setGameEditor] = useState(engine.game.editor)
-    
+    const [targetKey, setTargetKey] = useState(0)
+
     const [content,setContent] = useState("")
 
     const onEditorUpdated = (updatedEditor) => {
@@ -42,20 +43,32 @@ const GameEditor = ({ engine }) => {
         return () => engine.off("started",onGameUpdated)
     },[engine])
     
+    const isSelected = (key,obj) => {
+        const isTargetObj = obj === gameEditor.targetObject
+        const isType = key === "scripted" ? gameEditor.targetType === "script" : gameEditor.targetType === "obj"
+        return isTargetObj && isType
+    }
+    const buttonClass = (key,obj) => {
+        const base = "btn-solid m-0 mb-1 w-100 "
+        return base + (isSelected(key,obj) ? "theme-primary" : "theme-dark")
+    }
     return (
         <div className="container-fluid p-0" style={{height:"95vh"}}>
-            <div className="row h-100 ">
+            <div className="row">
                 <div className="col-3 bg-secondary">
-                    <div style={{height:"100%",overflowX:"none",overflowY:"scroll"}}>
+                    <div className="p-4" style={{height:"95vh",overflowX:"none",overflowY:"scroll"}}>
                         {
-                            Object.keys(gameEditor.subList).map((key)=>(
-                                <div className="p-2" key={key}>
+                            Object.keys(gameEditor.subList)
+                            .filter((key) => gameEditor.subList[key].length )
+                            .map((key)=>(
+                                <div key={key}>
                                     <p className="bold">{key}</p>
 
                                     { 
                                         gameEditor.subList[key].map( (obj) => (
-                                            <button className="btn m-0 mb-1 w-100" 
-                                            onClick={()=>gameEditor.setTarget(obj,key!=="scripted")}
+                                            <button type="button" 
+                                            className={buttonClass(key,obj)} 
+                                            onClick={()=>!isSelected(key,obj) && gameEditor.setTarget(obj,key!=="scripted") }
                                             key={obj.id}>{obj.name}</button>
                                         ))
                                     }
@@ -67,11 +80,11 @@ const GameEditor = ({ engine }) => {
                 </div>
                 <div className="col-9">
                     <Editor theme="vs-dark"
-                             height="89vh"
+                             height="85vh"
                             language={gameEditor.targetLanguage} 
                             value= {content} 
                             onChange={(e) => gameEditor.setContent(e) } />
-                    <div style={{height:"5vh"}}>
+                    <div className="mt-4" style={{height:"5vh"}}>
                         <button className="btn-solid theme-primary w-100" style={{height:"100%"}} onClick={()=>gameEditor.saveChanges()}>Save</button>
                     </div>
                 </div>

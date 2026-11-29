@@ -167,7 +167,7 @@ export default class PrinterModule extends Emitter {
                 const { itemList, beingList, exitList } = this.presentContent(object)
                 return this.print(
                     [
-                        this.h(object.name, 4,"text-primary"),
+                        this.h(object.name, 4,"fg-primary"),
                         description,
                         itemList.length
                             ? this.section("Items here:", itemList)

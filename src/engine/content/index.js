@@ -13,7 +13,7 @@ const banana = {
 
 const epiTextLogo = 
 {type:"div",
-className:"animate__animated animate__fadeIn",
+className:"animate__animated animate__fadeIn fg-primary",
 content:`                                        
  ▄▄▄▄▄▄▄▄               ██                                  
  ██▀▀▀▀▀▀               ▀▀      ██                         
@@ -55,7 +55,7 @@ const engineContentConstructor = (API) => {
                 this.on("object_presented",async ([msg])=>{
                     await util.delay(800)
                     const logo = msg.content[0]
-                    logo.set("className","animate__animated animate__pulse")
+                    logo.set("className","animate__animated animate__pulse fg-primary")
                     
                 })
             `

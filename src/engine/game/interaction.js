@@ -38,7 +38,6 @@ export default class InteractionModule extends Emitter {
     ware = []
 
     constructor(API) {
-        window.dbg("InteractionModule", "Constructing")
         super()
         this.API = API
 
@@ -121,7 +120,7 @@ export default class InteractionModule extends Emitter {
         const clean = name.toString().toLowerCase()
 
         if (!silent)
-            this.emit("output",{ type: "div", className: "text-warning", content: input })
+            this.emit("output",{ type: "div", className: "fg-warning", content: input })
 
         if (this.API.game()) {
             const wareResult = this.ware

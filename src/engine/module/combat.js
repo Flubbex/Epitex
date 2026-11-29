@@ -9,7 +9,6 @@ export default class CombatModule extends Emitter {
 
     constructor(API) {
         super()
-        window.dbg("CombatModule", "Constructing")
         this.API = API
     }
 

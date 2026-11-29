@@ -44,7 +44,7 @@ class Engine extends Emitter {
     }
 
     start(id = "BASE") {
-        window.dbg("Engine",`starting ${id}`)
+        window.dbg("Engine",`☀️ starting ${id} ☀️`)
         this.ui.clear()
 
         if (this.game)
@@ -54,7 +54,7 @@ class Engine extends Emitter {
 
         if (!defaultGameState){
             this.start("BASE")
-            this.ui.print({type:"div",className:"bold text-danger p-4",content:`Tried loading an invalid game '${id}' `})
+            this.ui.print({type:"div",className:"bold fg-danger p-4",content:`Tried loading an invalid game '${id}' `})
             console.warn(`Tried loading in valid game: "${id}"`)
             return
         }
@@ -189,7 +189,7 @@ class Engine extends Emitter {
 
     printScriptError(err){
         this.ui.print({type:"div",className:"bold",content:"Script error:"})
-        this.ui.print({type:"div",className:"bold text-danger",content:err.stack})
+        this.ui.print({type:"div",className:"bold fg-danger",content:err.stack})
         this.ui.print({type:"div",content:this.game.script.source})
     }
     printError(err) {

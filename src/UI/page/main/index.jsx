@@ -43,7 +43,7 @@ const ControlPanel = ({ game }) => {
 */
 
 const MainPage = ({ ui }) => (
-    <div className="container-fluid p-0">
+    <div className="container-fluid p-0 m-0">
         <MusicPlayer ui={ui}/>
         <div className="row">
             <ScrollingView ui={ui} />

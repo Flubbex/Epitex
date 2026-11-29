@@ -2,7 +2,6 @@ import Emitter from "../class/emitter.js"
 
 import Player from "./model/player.js"
 import Battle from "./model/battle.js"
-import Room from "./model/room.js"
 
 import ScriptModule from "./script.js"
 import InteractionModule from "./interaction.js"
@@ -29,9 +28,7 @@ class Game extends Emitter {
 
     new = true
 
-    byId = {
-            NULL:new Room( {id:"NULL",type:"room",name:"NULL Room",description:"NULL Room"} )
-    }
+    byId = {}
 
     storedState = null
 
@@ -193,14 +190,13 @@ class Game extends Emitter {
     }
 
     save() {
-        const content = {}
+        const contentKeyList = Object.keys(this.byId)
+        const contentList = contentKeyList.map((k) => this.byId[k])
+        const room = contentList.filter((o) => o.type === "room")
+        const menu = contentList.filter((o) => o.type === "menu")
+        
+        const content = {room,menu}
 
-        for (const id in this.byId){
-            const obj = this.byId[id]
-            content[obj.type] = content[obj.type] ? content[obj.type].concat(obj) : [obj]
-        }
-
-        content["room"] = content.room.filter((e) => e.id !== "NULL")
         const out = {
             id:this.id,
             type:"game",

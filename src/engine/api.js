@@ -318,7 +318,7 @@ const apiConstructor = (engine) => {
         if (success)
             engine.start(pack.id)
         else
-            return {type:"div",className:"text-danger",content:"Something went wrong while importing this pack"}
+            return {type:"div",className:"fg-danger",content:"Something went wrong while importing this pack"}
     }
 
     /**

@@ -82,7 +82,7 @@ const ScrollingView = ({ ui }) => {
     }, [ui])
 
     useEffect(() => {
-        if (locked) scrollEndRef.current.scrollIntoView({ behavior: "instant" })
+        if (locked) scrollEndRef.current.scrollIntoView()
     }, [output, locked])
 
     const isVisible = (ele, container) => {
