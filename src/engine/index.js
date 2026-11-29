@@ -101,6 +101,7 @@ class Engine extends Emitter {
 
         this.game.editor.on("reload_object_script",(obj)=>{
             this.game.script.runObjectScript(obj)
+            this.game.editor.update(this.game)
             this.save()
         })
 
@@ -111,10 +112,17 @@ class Engine extends Emitter {
                     this.game[prop] = changed[prop]
                 })
             }
-            else
+            else {
                 for (const field in changed){
                     targetObj[field] = changed[field]
                 }
+                for (const field in targetObj){
+                    if (field === "_events")
+                        continue
+                    if (!changed[field])
+                        delete targetObj[field]
+                }
+            }
             this.game.editor.update(this.game)
             this.save()
         })
