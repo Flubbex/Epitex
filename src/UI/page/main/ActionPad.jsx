@@ -15,7 +15,7 @@ const ActionPad = ({ui}) => {
     },[ui])
 
     return (
-        <div className="bg-dark h-100 w-50 d-flex">
+        <div className="bg-dark h-100 d-flex">
             <Action label="Look" action={createAction("look")} active={action==="look"}/>
             <Action label="Use" action={createAction("use")} active={action==="use"}/>
             <Action label="Take" action={createAction("take")} active={action==="take"}/>

@@ -8,16 +8,11 @@ const App = ({ ui,engine }) => {
 
     return (
         <>
-            <div className="backdrop" id="backdrop_1"></div>
-            <div className="backdrop" id="backdrop_2"></div>
-            <div className="backdrop" id="backdrop_3"></div>
-
-            <div className="container-fluid p-0" id="container">
-                <div className="row d-none lg:d-block" id="router">
-                    <Sidebar route={route} setRoute={setRoute} />
-                </div>
-                <Switch route={route} engine={engine} />
+            <div className="backdrop" id="backdrop"></div>
+            <div className="row d-none lg:d-block" id="router">
+                <Sidebar route={route} setRoute={setRoute} />
             </div>
+            <Switch route={route} engine={engine} />
         </>
     )
 }

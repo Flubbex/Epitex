@@ -277,30 +277,6 @@ const apiConstructor = (engine) => {
     }
 
     /**
-     * Create a new pack
-     */
-    const createPack = (
-        name = "New Pack",
-        description = "This is an entirely new pack",
-        startRoom = "init_room"
-    ) => {
-        const info = {
-                name,
-                description,
-                startRoom,
-            },
-            room = [
-                {
-                    id: "init_room",
-                    type: "room",
-                    name: "New Room",
-                    description: "Exciting!",
-                },
-            ]
-        return { info, room }
-    }
-
-    /**
      * Load a game
      */
     const loadGamePack = (name) => {
@@ -500,7 +476,6 @@ const apiConstructor = (engine) => {
         generateSave,
         getAvailableGames,
         loadGamePack,
-        createPack,
         quit,
         playMusic,
         stopMusic,

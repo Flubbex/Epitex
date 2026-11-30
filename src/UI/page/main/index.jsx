@@ -43,17 +43,14 @@ const ControlPanel = ({ game }) => {
 */
 
 const MainPage = ({ ui }) => (
-    <div className="container-fluid p-0 m-0">
+    <>
         <MusicPlayer ui={ui}/>
-        <div className="row">
-            <ScrollingView ui={ui} />
-        </div>
-        <div className="d-flex" style={{height:"15vh"}}>
+        <ScrollingView ui={ui} />
+        <div>
               <InputBox ui={ui} />
               <ActionPad ui={ui}/>
-
         </div>
-    </div>
+    </>
 )
 
 export default MainPage

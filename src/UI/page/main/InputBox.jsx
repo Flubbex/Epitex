@@ -34,17 +34,15 @@ const InputBox = ({ ui }) => {
     }
 
     return (
-        <>
             <textarea
                 type="text"
-                className="form-control h-100 w-50"
+                className="form-control"
                 id="inputarea"
                 placeholder="Enter commands here"
                 value={input}
                 onChange={(v) => setInput(v.target.value)}
                 onKeyDown={(v) => handleKeyDown(v)}
             ></textarea>
-        </>
     )
 }
 export default InputBox
