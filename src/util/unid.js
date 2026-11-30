@@ -1,13 +1,11 @@
-function generateRandomString() {
-    const characters = "ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789"
-    let result = ""
-
-    for (let i = 0; i < 6; i++) {
-        const randomIndex = Math.floor(Math.random() * characters.length)
-        result += characters[randomIndex]
-    }
-
-    return result
+function generateRandomString(baseArray) {
+    return crypto.getRandomValues(baseArray).toHex()
 }
 
-export default generateRandomString
+function createUNIDGenerator(length=4){
+    return ()=>{
+        const baseArray = new Uint8Array(length)
+        return generateRandomString(baseArray)
+    }
+}
+export default createUNIDGenerator()

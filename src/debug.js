@@ -16,3 +16,9 @@ window.dbg = (source, ...v) => {
 }
 
 window.nuke = () => (localStorage["savedGame"] = null)
+
+window.onerror = (error) => {
+    const errorDiv = document.createElement("div")
+    errorDiv.innerHTML = JSON.stringify(error,null,2)
+    document.body.prepend(errorDiv)
+}

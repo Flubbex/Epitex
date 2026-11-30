@@ -10,7 +10,8 @@ import baseContentConstructor from "./content"
 
 import APIConstructor from "./api"
 
-import util from "../util"
+import util from "util"
+import unid from "util/unid"
 
 /**
  * Main engine
@@ -59,7 +60,7 @@ class Engine extends Emitter {
             return
         }
 
-        const activeId = id.endsWith("#A") ? id : id+"#A"
+        const activeId = id.endsWith("_SAVE") ? id : id+"_SAVE"
         const newGameState = this.createGame(defaultGameState,activeId)
 
         this.game = new Game(this.API, newGameState)
@@ -135,7 +136,7 @@ class Engine extends Emitter {
         window.dbg("Engine","!!! Creating new game")
 
         const newGame = {
-            id: crypto.randomUUID(),
+            id: unid(),
             content:{
                     room: [
                     {
@@ -161,7 +162,7 @@ class Engine extends Emitter {
     }
 
     createGame(defaultGameState,id=null) {
-        window.dbg("Engine",`Creating game "${defaultGameState.id}"`)
+        window.dbg("Engine",`Creating game "${id || defaultGameState.id}"`)
         const base = this.storage.get("BASE")
     
         const newGame = {...defaultGameState}

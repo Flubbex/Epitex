@@ -1,7 +1,7 @@
 import Emitter from "../class/emitter"
 
 class Message extends Emitter {
-    id = crypto.randomUUID()
+    id = crypto.getRandomValues(new Uint8Array(8))
     constructor(props){
         super()
         for (const prop in props)

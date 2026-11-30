@@ -9,6 +9,8 @@ import EditorModule from "./editor.js"
 
 import Factory from "./factory.js"
 
+import unid from "util/unid"
+
 class Game extends Emitter {
     id = null 
     name = "Unnamed Game"
@@ -47,7 +49,10 @@ class Game extends Emitter {
         this.factory = new Factory()
         this.factory.on("instanced", this.register.bind(this))
 
-        this.id = saveData.id || crypto.randomUUID()
+        if (!saveData.id)
+            console.warn("Game was created without a valid id, will assign one now but this shouldn't happen")
+
+        this.id = saveData.id || unid()
 
         this.name = saveData.name ?? this.name
         this.description = saveData.description ?? this.description

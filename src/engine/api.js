@@ -273,7 +273,7 @@ const apiConstructor = (engine) => {
     const getAvailableGames = () => {
         const allGame = engine.storage.stored.game
         const gameKey = Object.keys(allGame)
-        return gameKey.filter((key) => key.endsWith("#A") ).map((activeKey) => allGame[activeKey] )
+        return gameKey.filter((key) => key.endsWith("_SAVE") ).map((activeKey) => allGame[activeKey] )
     }
 
     /**

@@ -1,4 +1,6 @@
 
+import unid from "../../util/unid"
+
 export default class StorageService {
     disableSaving = false
     autoSaveCall = null
@@ -63,9 +65,11 @@ export default class StorageService {
             return false
         }
 
-        if (!saveData.id)
-            saveData.id = crypto.randomUUID()
 
+        if (!saveData.id){
+            console.warn("SaveData imported without a valid ID, will assign one")
+            saveData.id = unid()
+        }
         window.dbg("StorageService",`Importing ${saveData.type} "${saveData.name}"`)
 
         if (!this.stored[saveData.type])
